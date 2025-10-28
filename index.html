@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="Styles/index.css">
+  <title>Гра: Більше число</title>
+</head>
+<body>
+  <section>
+    <h1>Гра: Більше число</h1>
+    <h2 id="playerName"></h2>
+    <p>Рахунок: <span id="userScore">?</span></p>
+    <p>Число: <span id="userNumber">?</span></p>
+
+    <h2>Комп’ютер</h2>
+    <p>Рахунок: <span id="compScore">?</span></p>
+    <p>Число: <span id="compNumber">?</span></p>
+
+    <p id="message"></p>
+    <button id="play">Згенерувати</button>
+  </section>
+
+  <script>
+    let name = prompt("Введіть своє ім’я:");
+    if (!name || name.trim() === "") name = "Гравець";
+    document.getElementById("playerName").textContent = name;
+
+    let userScore = 0;
+    let compScore = 0;
+    let finish = false;
+
+    const play = document.getElementById("play");
+    const msg = document.getElementById("message");
+    const userScorel = document.getElementById("userScore");
+    const compScorel = document.getElementById("compScore");
+    const userNumEl = document.getElementById("userNumber");
+    const compNumEl = document.getElementById("compNumber");
+
+    function randomNum() {
+      return Math.floor(Math.random() * 100) + 1;
+    }
+
+    function Round() {
+      if (finish) return;
+
+      const userNum = randomNum();
+      const compNum = randomNum();
+
+      userNumEl.textContent = userNum;
+      compNumEl.textContent = compNum;
+
+      if (userNum > compNum) {
+        userScore++;
+        msg.textContent = `${name} виграв цей раунд!`;
+        msg.style.color = "green";
+      } else 
+	  if (compNum > userNum) {
+        compScore++;
+        msg.textContent = "Комп’ютер виграв цей раунд!";
+        msg.style.color = "red";
+      } else {
+        msg.textContent = "Нічия!";
+        msg.style.color = "orange";
+      }
+
+      userScorel.textContent = userScore;
+      compScorel.textContent = compScore;
+
+      if (userScore === 3 || compScore === 3) {
+        finish = true;
+        const winner = userScore > compScore ? `${name} переміг у грі!` : "Комп’ютер переміг!";
+        setTimeout(() => {
+          alert(`Гра завершена!\n${winner}`);
+          play.textContent = "Грати знову";
+        }, 100);
+      } 
+    }
+
+    function Reset() {
+      userScore = 0;
+      compScore = 0;
+      finish = false;
+      userScorel.textContent = 0;
+      compScorel.textContent = 0;
+      userNumEl.textContent = "0";
+      compNumEl.textContent = "0";
+      msg.textContent = "";
+      play.textContent = "Згенерувати";
+      play.style.background = "#3399ff";
+    }
+
+    play.addEventListener("click", () => {
+      if (finish) Reset();
+      else Round();
+    });
+  </script>
+</body>
+</html>
